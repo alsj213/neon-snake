@@ -17,3 +17,8 @@
 2026-12-01T17:48:50Z	self-proof	在 4452d65 的干净工作树上跑 volume、pause、persist，证据入库	规格要求在真实表面上自证；pause 与 persist 是回归检查	.agents/skills/verify-neon-snake/artifacts/2026-12-01T17-48-21-953Z-volume/evidence.json	volume 10/10，exit 0
 2026-12-01T17:48:50Z	self-proof	同上	同上	.agents/skills/verify-neon-snake/artifacts/2026-12-01T17-48-23-277Z-pause/evidence.json	pause 7/7，exit 0
 2026-12-01T17:48:50Z	self-proof	同上	同上	.agents/skills/verify-neon-snake/artifacts/2026-12-01T17-48-26-090Z-persist/evidence.json	persist 4/4，exit 0
+2026-12-01T17:52:42Z	pr	开出 PR #1，非 draft，body 31 行、六段标题	规格第 8 步	https://github.com/alsj213/neon-snake/pull/1	OPEN，MERGEABLE；仓库没有配置 CI check；停在 merge-ready，未合并
+2026-12-01T17:52:42Z	pr	布局实测表、探针数据、变异结果贴成 PR 评论，body 里链接过去	长表不放 body	https://github.com/alsj213/neon-snake/pull/1#issuecomment-7319980003	已贴；布局表是在 head 的实际文件上重跑的，数值与原型一致
+2026-12-01T17:52:42Z	audit	更正：4452d65 那一行写的「已 push」写早了	写那一行时 4452d65 还没推送，它是在 b35d9f9 之后一并推送的；轨迹必须讲实际发生的事	本文件 2026-12-01T17:48:50Z 的 commit 行	已更正；全程未动 main，未合并，未 force-push
+2026-12-01T17:52:42Z	feature	存储值为小数（如 40.5）时不取整	state.volume 的 40.5 与滑块显示的 40 相差 0.5%，听不出；滑块按 step 5 只会写入整数，小数只能来自手改存储	PR 评论的存储值表	未处理，作为已知取舍公开
+2026-12-01T17:52:42Z	review	没有做轨迹的跨模型审查	任务约束禁止派生子代理	任务约束「禁止派生子代理」	SKIPPED，交 root 的 swarm 审查
