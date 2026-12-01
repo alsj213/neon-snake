@@ -35,6 +35,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  align-items: safe center;
   min-height: 100vh;
   padding: 20px 16px;
   user-select: none;
