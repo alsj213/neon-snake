@@ -1,0 +1,34 @@
+{
+  "journey": "eat-score",
+  "origin": "http://127.0.0.1:33697",
+  "startedAt": "2026-12-01T11-23-41-120Z",
+  "passed": 0,
+  "total": 4,
+  "exitCode": 1,
+  "checks": [
+    {
+      "id": "E1",
+      "desc": "转向策略使蛇在 15s 内吃到食物",
+      "pass": false,
+      "detail": "耗时 15s"
+    },
+    {
+      "id": "E2",
+      "desc": "HUD 得分 +10",
+      "pass": false,
+      "detail": "score=0"
+    },
+    {
+      "id": "E3",
+      "desc": "蛇身长度 3→4",
+      "pass": false,
+      "detail": "length=3"
+    },
+    {
+      "id": "E4",
+      "desc": "最高分同步更新",
+      "pass": false,
+      "detail": "high=0"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "journey": "pause",
+  "origin": "http://127.0.0.1:33595",
+  "startedAt": "2026-12-01T11-21-20-347Z",
+  "passed": 7,
+  "total": 7,
+  "exitCode": 0,
+  "checks": [
+    {
+      "id": "P1",
+      "desc": "按 P 出现暂停浮层且按钮变「继续」",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P2",
+      "desc": "暂停期间包围盒 700ms 逐字节冻结",
+      "pass": true,
+      "detail": "{\"minX\":219,\"minY\":241,\"maxX\":262,\"maxY\":262,\"count\":696,\"cy\":251.5}"
+    },
+    {
+      "id": "P3",
+      "desc": "恢复瞬间蛇位置与暂停时一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P4",
+      "desc": "恢复后浮层隐藏、按钮变「暂停」",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P5",
+      "desc": "恢复后循环继续推进",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P6",
+      "desc": "得分与长度跨暂停保持",
+      "pass": true,
+      "detail": "score 0→0, length 3→3"
+    },
+    {
+      "id": "P7",
+      "desc": "idle 状态按 P 为无操作（不启动游戏）",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

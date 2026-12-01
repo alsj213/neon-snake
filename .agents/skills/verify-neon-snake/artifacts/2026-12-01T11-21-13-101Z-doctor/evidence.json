@@ -1,0 +1,28 @@
+{
+  "journey": "doctor",
+  "origin": "http://127.0.0.1:42055",
+  "startedAt": "2026-12-01T11-21-13-101Z",
+  "passed": 3,
+  "total": 3,
+  "exitCode": 0,
+  "checks": [
+    {
+      "id": "D1",
+      "desc": "服务返回 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "D2",
+      "desc": "页面包含游戏标题",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "D3",
+      "desc": "服务进程存活",
+      "pass": true,
+      "detail": "pid=3135759"
+    }
+  ]
+}

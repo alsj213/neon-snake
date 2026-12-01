@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>贪吃蛇 · Neon Snake</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>贪吃蛇</h1>
+      </div>
+      <div class="scoreboard">
+        <div class="score-card">
+          <span class="label">当前分数</span>
+          <strong id="score" class="value">0</strong>
+        </div>
+        <div class="score-card">
+          <span class="label">最高分</span>
+          <strong id="high-score" class="value accent">0</strong>
+        </div>
+        <div class="score-card">
+          <span class="label">长度</span>
+          <strong id="length" class="value">3</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="游戏设置">
+      <div class="control-group">
+        <span class="group-label">速度</span>
+        <div class="segmented" id="difficulty-group" role="radiogroup" aria-label="速度选择">
+          <button type="button" class="seg-btn" data-difficulty="easy">悠闲</button>
+          <button type="button" class="seg-btn active" data-difficulty="normal">经典</button>
+          <button type="button" class="seg-btn" data-difficulty="hard">极速</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="toggle">
+          <input type="checkbox" id="wall-wrap" />
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span class="toggle-text">穿墙模式</span>
+        </label>
+        <button type="button" id="sound-btn" class="icon-btn" title="切换音效 (M)" aria-pressed="true">
+          🔊 音效开
+        </button>
+      </div>
+
+      <div class="control-group skin-group">
+        <div class="skin-controls">
+          <span class="group-label" id="skin-label">配色</span>
+          <div class="skin-picker" id="skin-group" role="radiogroup" aria-labelledby="skin-label">
+            <button
+              type="button"
+              class="skin-swatch active"
+              data-skin="neon-green"
+              role="radio"
+              aria-checked="true"
+              aria-label="霓虹绿"
+              title="霓虹绿"
+            ></button>
+            <button
+              type="button"
+              class="skin-swatch"
+              data-skin="cyber-cyan"
+              role="radio"
+              aria-checked="false"
+              aria-label="赛博青蓝"
+              title="赛博青蓝"
+            ></button>
+            <button
+              type="button"
+              class="skin-swatch"
+              data-skin="flame-rose"
+              role="radio"
+              aria-checked="false"
+              aria-label="烈焰玫红"
+              title="烈焰玫红"
+            ></button>
+            <button
+              type="button"
+              class="skin-swatch"
+              data-skin="electric-violet"
+              role="radio"
+              aria-checked="false"
+              aria-label="电光紫粉"
+              title="电光紫粉"
+            ></button>
+            <button
+              type="button"
+              class="skin-swatch"
+              data-skin="gilded-amber"
+              role="radio"
+              aria-checked="false"
+              aria-label="鎏金琥珀"
+              title="鎏金琥珀"
+            ></button>
+          </div>
+        </div>
+        <span id="skin-name" class="skin-name" aria-live="polite">霓虹绿</span>
+      </div>
+    </section>
+
+    <main class="stage-wrapper">
+      <div class="canvas-frame">
+        <canvas id="game-canvas" width="480" height="480" aria-label="贪吃蛇游戏画布"></canvas>
+
+        <!-- 游戏状态浮层 -->
+        <div id="overlay" class="overlay visible" role="dialog" aria-live="polite">
+          <div class="overlay-card">
+            <h2 id="overlay-title">准备开始</h2>
+            <p id="overlay-desc">使用方向键或 WASD 控制小蛇移动，吃掉食物变长并冲击高分。</p>
+            <div id="overlay-stats" class="overlay-stats hidden"></div>
+            <div class="overlay-actions">
+              <button type="button" id="primary-btn" class="btn-primary">开始游戏</button>
+              <button type="button" id="restart-btn" class="btn-secondary hidden">重新开始</button>
+            </div>
+            <p class="overlay-hint">快捷键：空格 开始/暂停 · P 暂停/继续 · R 重开 · M 静音</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" id="pause-btn" class="btn-secondary" disabled>暂停</button>
+        <button type="button" id="quick-restart-btn" class="btn-secondary">重新开始</button>
+      </div>
+
+      <!-- 移动端/触屏虚拟方向键 -->
+      <div class="dpad" aria-label="方向控制">
+        <button type="button" class="dpad-btn up" data-dir="up" aria-label="向上">▲</button>
+        <button type="button" class="dpad-btn left" data-dir="left" aria-label="向左">◀</button>
+        <button type="button" class="dpad-btn down" data-dir="down" aria-label="向下">▼</button>
+        <button type="button" class="dpad-btn right" data-dir="right" aria-label="向右">▶</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>🍓 普通食物 +10 分</span>
+      <span>⭐ 限时金果 +30 分</span>
+      <span>支持键盘与触屏滑动</span>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

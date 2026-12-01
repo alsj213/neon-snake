@@ -1,0 +1,34 @@
+{
+  "journey": "eat-score",
+  "origin": "http://127.0.0.1:38821",
+  "startedAt": "2026-12-01T11-21-29-633Z",
+  "passed": 0,
+  "total": 4,
+  "exitCode": 1,
+  "checks": [
+    {
+      "id": "E1",
+      "desc": "重开对齐使食物落在蛇行（行 10）",
+      "pass": false,
+      "detail": "{\"row\":4,\"x\":19}"
+    },
+    {
+      "id": "E2",
+      "desc": "吃到食物后 HUD 得分 +10",
+      "pass": false,
+      "detail": "score=0"
+    },
+    {
+      "id": "E3",
+      "desc": "蛇身长度 3→4",
+      "pass": false,
+      "detail": "length=3"
+    },
+    {
+      "id": "E4",
+      "desc": "最高分同步更新",
+      "pass": false,
+      "detail": "high=0"
+    }
+  ]
+}
