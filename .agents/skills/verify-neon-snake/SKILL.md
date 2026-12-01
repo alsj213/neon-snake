@@ -18,7 +18,7 @@ description: "Drive the Neon Snake web game (贪吃蛇) in a real browser and pr
 node .agents/skills/verify-neon-snake/verify.mjs <journey>
 ```
 
-journey 取值：`doctor` | `start-move` | `eat-score` | `pause` | `persist`。helper 自动完成：挑空闲端口 → spawn `python3 -m http.server --directory <项目根>` → 轮询 HTTP 200 即就绪 → 跑完自动 teardown。无需手动起服务。
+journey 取值：`doctor` | `start-move` | `eat-score` | `pause` | `persist` | `volume`。helper 自动完成：挑空闲端口 → spawn `python3 -m http.server --directory <项目根>` → 轮询 HTTP 200 即就绪 → 跑完自动 teardown。无需手动起服务。
 
 ## Doctor
 
@@ -35,7 +35,7 @@ Playwright（本机全局模块 `/home/liu/.npm-global/lib/node_modules/playwrig
 - 按钮：`#primary-btn`（开始/再来一局）、`#quick-restart-btn`、`#pause-btn`
 - 状态浮层：`#overlay`（`.visible` 类）、`#overlay-title`、`#overlay-stats`
 - HUD：`#score`、`#high-score`、`#length`
-- 设置：`label.toggle`（穿墙开关，input 视觉隐藏）、`[data-skin="cyber-cyan"]` 等配色块、`#skin-name`
+- 设置：`label.toggle`（穿墙开关，input 视觉隐藏）、`[data-skin="cyber-cyan"]` 等配色块、`#skin-name`、`#volume-slider`（音量滑块，用 `page.mouse` 真实拖动）
 - 键盘走真实输入路径：`page.keyboard.press('p')`，不要 `dispatchEvent` 合成事件（两者时序与可信度不同）
 
 游戏内部状态在 IIFE 里不可访问。观测一律用可观测代理：
@@ -67,3 +67,4 @@ helper 在 finally 中 `browser.close()` 并 SIGTERM 自己 spawn 的服务进�
 - 临时端口每次不同 → 每次运行都是全新存档（这是特性）
 - 蛇开局即向右移动，经典难度约 1.4 秒撞墙；不开穿墙的 journey 要在开局 1 秒内完成断言或先开穿墙
 - 空格键兼做"开始游戏"和"暂停"，断言暂停行为时区分 idle 与 running 两种状态下的语义
+- 方向键一律归游戏：`#volume-slider` 有焦点时按方向键不会调音量（idle 直接开局，运行中转向），驱动滑块只用真实鼠标拖动

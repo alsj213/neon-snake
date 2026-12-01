@@ -83,7 +83,9 @@ const PROBE = `(() => {
       highScore: document.getElementById('high-score').textContent,
       length: document.getElementById('length').textContent,
       skinName: document.getElementById('skin-name').textContent,
-      wrapChecked: document.getElementById('wall-wrap').checked
+      wrapChecked: document.getElementById('wall-wrap').checked,
+      volume: document.getElementById('volume-slider').value,
+      soundOn: document.getElementById('sound-btn').getAttribute('aria-pressed') === 'true'
     })
   };
   return 'ok';
@@ -265,11 +267,77 @@ const journeys = {
     ctx.check('C4', '刷新后穿墙复位（设计如此，不持久化）', after.wrapChecked === false, `checked=${after.wrapChecked}`);
     await page.screenshot({ path: ctx.artifact('persist.png') });
   },
+
+  async volume(ctx) {
+    const page = ctx.page;
+    const ui = () => page.evaluate('window.__probe.ui()');
+    const storedVolume = () => page.evaluate("localStorage.getItem('neon_snake_volume_v1')");
+    const attrs = await page.evaluate(() => {
+      const el = document.getElementById('volume-slider');
+      return el ? `${el.type} ${el.min}..${el.max} step=${el.step}` : 'missing';
+    });
+    const expected = 'range 0..100 step=5';
+    ctx.check('V1', '工具栏存在 #volume-slider（range 0-100，步进 5）', attrs === expected, attrs);
+    if (attrs !== expected) return;
+
+    const fresh = await ui();
+    ctx.check('V2', '全新存档时滑块为默认值 100', fresh.volume === '100', `value=${fresh.volume}`);
+
+    const box = await page.locator('#volume-slider').boundingBox();
+    const thumbWidth = 16;
+    const trackX = (ratio) => box.x + thumbWidth / 2 + (box.width - thumbWidth) * ratio;
+    const y = box.y + box.height / 2;
+    await page.mouse.move(trackX(1), y);
+    await page.mouse.down();
+    await page.mouse.move(trackX(0.4), y, { steps: 8 });
+    await page.mouse.up();
+
+    const dragged = await ui();
+    ctx.check('V3', '真实鼠标把滑块拖到轨道 40% 处，滑块值为 40', dragged.volume === '40', `value=${dragged.volume}`);
+    const stored = await storedVolume();
+    ctx.check('V4', '拖动后 localStorage 写入 "40"', stored === '40', `stored=${stored}`);
+
+    await page.reload({ waitUntil: 'load' });
+    await page.evaluate(PROBE);
+    const restored = await ui();
+    ctx.check('V5', '刷新后滑块恢复为 40', restored.volume === '40', `value=${restored.volume}`);
+
+    await page.keyboard.press('m');
+    const muted = await ui();
+    await page.keyboard.press('m');
+    const unmuted = await ui();
+    ctx.check(
+      'V6',
+      '按 M 切换静音时滑块保持 40（静音与音量互不影响）',
+      muted.soundOn === false && muted.volume === '40' && unmuted.soundOn === true && unmuted.volume === '40',
+      `soundOn ${muted.soundOn}→${unmuted.soundOn}, value=${unmuted.volume}`
+    );
+    await page.screenshot({ path: ctx.artifact('volume.png') });
+
+    const clampedCases = [
+      ['-5', '0'],
+      ['150', '100'],
+      ['', '100'],
+      ['abc', '100'],
+    ];
+    for (const [i, [seeded, expectedVolume]] of clampedCases.entries()) {
+      await page.evaluate((v) => localStorage.setItem('neon_snake_volume_v1', v), seeded);
+      await page.reload({ waitUntil: 'load' });
+      await page.evaluate(PROBE);
+      const clamped = await ui();
+      ctx.check(
+        `V${7 + i}`,
+        `存储值为 ${JSON.stringify(seeded)} 时滑块为 ${expectedVolume}`,
+        clamped.volume === expectedVolume,
+        `value=${clamped.volume}`
+      );
+    }
+  },
 };
 
 const journeyName = process.argv[2];
 if (!journeyName || !journeys[journeyName]) {
-  console.error('usage: node verify.mjs <doctor|start-move|eat-score|pause|persist>');
+  console.error('usage: node verify.mjs <doctor|start-move|eat-score|pause|persist|volume>');
   process.exit(2);
 }
 

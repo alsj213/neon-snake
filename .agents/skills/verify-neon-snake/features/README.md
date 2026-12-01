@@ -11,6 +11,7 @@
 | 暂停与恢复（P 键 / 空格 / 按钮 / 切后台自动暂停） | [pause-and-resume.md](pause-and-resume.md) | `pause` |
 | 限时金果（+30 分） | [bonus-food.md](bonus-food.md) | 组合 `eat-score` |
 | 设置与持久化（皮肤 / 难度 / 穿墙 / 音效） | [settings-persistence.md](settings-persistence.md) | `persist` |
+| 音量滑块（0-100，步进 5，持久化） | [volume.md](volume.md) | `volume` |
 
 ## 运行方式
 
