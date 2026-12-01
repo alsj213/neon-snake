@@ -1,0 +1,34 @@
+{
+  "journey": "persist",
+  "origin": "http://127.0.0.1:34997",
+  "startedAt": "2026-12-01T17-48-26-090Z",
+  "passed": 4,
+  "total": 4,
+  "exitCode": 0,
+  "checks": [
+    {
+      "id": "C1",
+      "desc": "点击青蓝色块后提示文字更新",
+      "pass": true,
+      "detail": "skin=赛博青蓝"
+    },
+    {
+      "id": "C2",
+      "desc": "刷新后皮肤从 localStorage 恢复",
+      "pass": true,
+      "detail": "skin=赛博青蓝"
+    },
+    {
+      "id": "C3",
+      "desc": "穿墙开关点击生效",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "C4",
+      "desc": "刷新后穿墙复位（设计如此，不持久化）",
+      "pass": true,
+      "detail": "checked=false"
+    }
+  ]
+}

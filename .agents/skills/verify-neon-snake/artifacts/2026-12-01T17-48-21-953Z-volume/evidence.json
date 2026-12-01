@@ -1,0 +1,70 @@
+{
+  "journey": "volume",
+  "origin": "http://127.0.0.1:46367",
+  "startedAt": "2026-12-01T17-48-21-953Z",
+  "passed": 10,
+  "total": 10,
+  "exitCode": 0,
+  "checks": [
+    {
+      "id": "V1",
+      "desc": "工具栏存在 #volume-slider（range 0-100，步进 5）",
+      "pass": true,
+      "detail": "range 0..100 step=5"
+    },
+    {
+      "id": "V2",
+      "desc": "全新存档时滑块为默认值 100",
+      "pass": true,
+      "detail": "value=100"
+    },
+    {
+      "id": "V3",
+      "desc": "真实鼠标把滑块拖到轨道 40% 处，滑块值为 40",
+      "pass": true,
+      "detail": "value=40"
+    },
+    {
+      "id": "V4",
+      "desc": "拖动后 localStorage 写入 \"40\"",
+      "pass": true,
+      "detail": "stored=40"
+    },
+    {
+      "id": "V5",
+      "desc": "刷新后滑块恢复为 40",
+      "pass": true,
+      "detail": "value=40"
+    },
+    {
+      "id": "V6",
+      "desc": "按 M 切换静音时滑块保持 40（静音与音量互不影响）",
+      "pass": true,
+      "detail": "soundOn false→true, value=40"
+    },
+    {
+      "id": "V7",
+      "desc": "存储值为 \"-5\" 时滑块为 0",
+      "pass": true,
+      "detail": "value=0"
+    },
+    {
+      "id": "V8",
+      "desc": "存储值为 \"150\" 时滑块为 100",
+      "pass": true,
+      "detail": "value=100"
+    },
+    {
+      "id": "V9",
+      "desc": "存储值为 \"\" 时滑块为 100",
+      "pass": true,
+      "detail": "value=100"
+    },
+    {
+      "id": "V10",
+      "desc": "存储值为 \"abc\" 时滑块为 100",
+      "pass": true,
+      "detail": "value=100"
+    }
+  ]
+}

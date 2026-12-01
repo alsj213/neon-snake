@@ -1,0 +1,24 @@
+时间	阶段	决策	理由	证据指针	结果
+2026-12-01T17:31:57Z	start	从 main f68c761 切出 feat/volume-slider，改动前先跑 pause 与 persist	先知道改动前的状态，才能把仓库已有的失败和本 PR 引入的失败分开	基线产物未入库，暂存 /tmp/opencode/volume-slider-baseline/（2026-12-01T17-30-21-181Z-pause、2026-12-01T17-30-24-598Z-persist）	基线全绿：pause 7/7，persist 4/4
+2026-12-01T17:32:22Z	journey	先写 volume journey 草稿，在还没有滑块的基线上跑一次	证明 journey 在功能缺失时会失败，不是永远通过的空测试	/tmp/opencode/volume-slider-baseline/2026-12-01T17-32-13-824Z-volume/evidence.json（未入库）	按预期失败：V1 FAIL [missing]，0/1，exit 1
+2026-12-01T17:44:50Z	feature	playTone 先算 level = volume × state.volume ÷ 100，level 为 0 时直接返回	音量 0 时不排振荡器也不建 AudioContext；state.volume 是音量唯一来源，播放时才读	game.js playTone	V2 到 V6 PASS
+2026-12-01T17:44:50Z	feature	loadVolume 用 parseFloat 解析存储值	探针发现 Number("") 和 Number(null) 都得 0，存储缺失或为空时会把默认音量变成 0	verify.mjs volume 的 V2 与 V9	9 个存储值用例符合预期：null、空串、abc 得 100，'0' 得 0，'-5' 得 0，'150' 得 100
+2026-12-01T17:44:50Z	feature	滑块有焦点时方向键仍归游戏，不交给滑块	玩家局中调完音量再按方向键必须继续转向；键盘用户用 Home、End 调音量	探针 KEYS 与 STEER（未入库）：ArrowLeft 后滑块保持 40，ArrowUp 让蛇质心 251.5→202.5	写入 features/volume.md 的 Gotchas
+2026-12-01T17:44:50Z	journey	journey 的拖动用真实鼠标事件，轨道坐标按 16px 滑块中心换算	headless Chromium 下滑块 120×16，指针 x 决定滑块中心；step 5 给出约 ±2.6px 容差	探针 SWEEP（未入库）：0% 到 100% 十一个点全部命中，拖动的 8 个 input 事件 isTrusted 均为 true	V3、V4 PASS
+2026-12-01T17:44:50Z	layout	body 加 align-items: safe center，单独一个提交	音量行让 .app 高度从 754 变 783；基线在内容溢出时裁掉顶部且滚不上去，560x720 下首行按钮 top 从 1 变成 -13	探针 layout.mjs 五种视口实测（未入库，完整表见 PR 评论）	修复后各视口 app top 不小于 20；内容放得下时与原来一致；否决把音量组并进配色行（语义别扭，手机端仍增高）
+2026-12-01T17:44:50Z	journey	journey 加 V2、V6、V7 到 V10	默认 100、与静音并存、越界与脏存储都是规格里的行为，各一条断言	verify.mjs volume	10/10 PASS
+2026-12-01T17:44:50Z	journey	用变异实测检验 journey 在行为坏掉时会不会失败	测试在行为坏掉时必须失败，否则什么也证明不了	mutate.sh（未入库）：在 /tmp 副本里逐个改坏 game.js 后跑 volume	无滑块基线 0/1；去掉 saveVolume 时 V4 V5 V6 FAIL；去掉初始化注入时 7 条 FAIL；loader 恒返回默认时 V5 V6 V7 FAIL；parseFloat 换 Number 时 V2 V9 FAIL；去掉 clamp 时仍 10/10，因为 range 输入自己会清洗越界值，clamp 只影响响度，headless 不可观测，交 verifier 审 diff
+2026-12-01T17:46:15Z	commit	提交 5f96492：滑块、loadVolume 与 saveVolume、playTone 缩放、decision trail	一个提交只装功能本体，布局修复另起一个提交，评审可以单独取舍	commit 5f96492	在 /tmp 副本里用提交内的 index.html、game.js、style.css 跑三个 journey：volume 10/10，pause 7/7，persist 4/4
+2026-12-01T17:46:15Z	layout	提交布局修复：body 的 align-items 改为 safe center，保留原来的 center 作为回退	内容放得下时渲染与原来一致；放不下时顶部不再被裁掉，页面可滚动	style.css body 规则；实测见上一行 layout	560x720、1366x650、390x844 下 app top 从负数变为 20；1512x870 保持 top=44
+2026-12-01T17:48:02Z	commit	提交 0b5a59a：布局修复	同上，单独提交	commit 0b5a59a	已 push
+2026-12-01T17:48:02Z	docs	功能地图新增 features/volume.md，README 索引加一行，SKILL.md 的 journey 列表与句柄同步，settings-persistence.md 改掉「刷新后只有皮肤保留」	规格要求四段结构；SKILL.md 与 settings-persistence.md 有两行会因本 PR 变成错话，必须一起改	features/volume.md、features/README.md、SKILL.md、features/settings-persistence.md	已写；边界写进 Gotchas：headless 听不到声音，clamp 不可观测，两条都交 verifier 审 diff
+2026-12-01T17:48:02Z	docs	Gotchas 里每条都先实测再写	文档里的数值和断言必须是真的	pagekeys.mjs、fillcheck.mjs（未入库）	Home 得 0，End 得 100，PageUp 每次加 10；locator.fill 触发的 input 事件 isTrusted 为 false
+2026-12-01T17:48:50Z	commit	提交 4452d65：volume journey（V1 到 V10）与功能地图	验证单元一个提交：journey 和描述它的地图放在一起	commit 4452d65	已 push
+2026-12-01T17:48:50Z	self-proof	在 4452d65 的干净工作树上跑 volume、pause、persist，证据入库	规格要求在真实表面上自证；pause 与 persist 是回归检查	.agents/skills/verify-neon-snake/artifacts/2026-12-01T17-48-21-953Z-volume/evidence.json	volume 10/10，exit 0
+2026-12-01T17:48:50Z	self-proof	同上	同上	.agents/skills/verify-neon-snake/artifacts/2026-12-01T17-48-23-277Z-pause/evidence.json	pause 7/7，exit 0
+2026-12-01T17:48:50Z	self-proof	同上	同上	.agents/skills/verify-neon-snake/artifacts/2026-12-01T17-48-26-090Z-persist/evidence.json	persist 4/4，exit 0
+2026-12-01T17:52:42Z	pr	开出 PR #1，非 draft，body 31 行、六段标题	规格第 8 步	https://github.com/alsj213/neon-snake/pull/1	OPEN，MERGEABLE；仓库没有配置 CI check；停在 merge-ready，未合并
+2026-12-01T17:52:42Z	pr	布局实测表、探针数据、变异结果贴成 PR 评论，body 里链接过去	长表不放 body	https://github.com/alsj213/neon-snake/pull/1#issuecomment-7319980003	已贴；布局表是在 head 的实际文件上重跑的，数值与原型一致
+2026-12-01T17:52:42Z	audit	更正：4452d65 那一行写的「已 push」写早了	写那一行时 4452d65 还没推送，它是在 b35d9f9 之后一并推送的；轨迹必须讲实际发生的事	本文件 2026-12-01T17:48:50Z 的 commit 行	已更正；全程未动 main，未合并，未 force-push
+2026-12-01T17:52:42Z	feature	存储值为小数（如 40.5）时不取整	state.volume 的 40.5 与滑块显示的 40 相差 0.5%，听不出；滑块按 step 5 只会写入整数，小数只能来自手改存储	PR 评论的存储值表	未处理，作为已知取舍公开
+2026-12-01T17:52:42Z	review	没有做轨迹的跨模型审查	任务约束禁止派生子代理	任务约束「禁止派生子代理」	SKIPPED，交 root 的 swarm 审查

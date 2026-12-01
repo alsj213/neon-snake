@@ -35,6 +35,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  align-items: safe center;
   min-height: 100vh;
   padding: 20px 16px;
   user-select: none;
@@ -220,6 +221,12 @@ body {
 
 .icon-btn:hover {
   border-color: rgba(148, 163, 184, 0.4);
+}
+
+#volume-slider {
+  width: 120px;
+  accent-color: var(--primary);
+  cursor: pointer;
 }
 
 /* 蛇配色选择器 */
