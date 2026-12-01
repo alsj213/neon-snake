@@ -222,6 +222,12 @@ body {
   border-color: rgba(148, 163, 184, 0.4);
 }
 
+#volume-slider {
+  width: 120px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
 /* 蛇配色选择器 */
 .skin-group {
   flex: 1 1 100%;

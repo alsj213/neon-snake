@@ -8,6 +8,8 @@
   const STORAGE_KEY = 'neon_snake_high_score_v1';
   const SKIN_STORAGE_KEY = 'neon_snake_skin_v1';
   const DEFAULT_SKIN_ID = 'neon-green';
+  const VOLUME_STORAGE_KEY = 'neon_snake_volume_v1';
+  const DEFAULT_VOLUME = 100;
 
   // 蛇配色方案（蛇头、蛇身渐变、霓虹发光与眼睛对比色）
   const SNAKE_SKINS = {
@@ -110,6 +112,7 @@
   const difficultyButtons = document.querySelectorAll('#difficulty-group .seg-btn');
   const wallWrapCheckbox = document.getElementById('wall-wrap');
   const soundBtn = document.getElementById('sound-btn');
+  const volumeSlider = document.getElementById('volume-slider');
   const skinButtons = document.querySelectorAll('#skin-group .skin-swatch');
   const skinNameEl = document.getElementById('skin-name');
   const dpadButtons = document.querySelectorAll('.dpad-btn');
@@ -134,6 +137,8 @@
     }
 
     function playTone(freq, duration, type = 'sine', volume = 0.08, endFreq = null) {
+      const level = (volume * state.volume) / 100;
+      if (level === 0) return;
       const ac = ensureContext();
       if (!ac) return;
       const now = ac.currentTime;
@@ -144,7 +149,7 @@
       if (endFreq !== null) {
         osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
       }
-      gain.gain.setValueAtTime(volume, now);
+      gain.gain.setValueAtTime(level, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
       osc.connect(gain);
       gain.connect(ac.destination);
@@ -179,6 +184,7 @@
     difficulty: 'normal',
     wallWrap: false,
     skinId: loadSnakeSkin(),
+    volume: loadVolume(),
     snake: [],
     prevSnake: [],
     direction: DIRECTIONS.right,
@@ -236,6 +242,21 @@
     } catch {
       // 隐私模式下忽略存储失败
     }
+  }
+
+  function loadVolume() {
+    try {
+      const saved = parseFloat(localStorage.getItem(VOLUME_STORAGE_KEY));
+      return Number.isFinite(saved) ? Math.min(100, Math.max(0, saved)) : DEFAULT_VOLUME;
+    } catch {
+      return DEFAULT_VOLUME;
+    }
+  }
+
+  function saveVolume(value) {
+    try {
+      localStorage.setItem(VOLUME_STORAGE_KEY, String(value));
+    } catch {}
   }
 
   function getCurrentSkin() {
@@ -871,6 +892,11 @@
   pauseBtn.addEventListener('click', togglePause);
   soundBtn.addEventListener('click', toggleSoundUI);
 
+  volumeSlider.addEventListener('input', () => {
+    state.volume = Number(volumeSlider.value);
+    saveVolume(state.volume);
+  });
+
   difficultyButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       difficultyButtons.forEach((b) => b.classList.remove('active'));
@@ -918,6 +944,7 @@
   setupCanvas();
   resetGameData();
   updateSkinUI();
+  volumeSlider.value = String(state.volume);
   renderScene(performance.now());
   requestAnimationFrame(loop);
 })();
