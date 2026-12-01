@@ -13,3 +13,7 @@
 2026-12-01T17:48:02Z	commit	提交 0b5a59a：布局修复	同上，单独提交	commit 0b5a59a	已 push
 2026-12-01T17:48:02Z	docs	功能地图新增 features/volume.md，README 索引加一行，SKILL.md 的 journey 列表与句柄同步，settings-persistence.md 改掉「刷新后只有皮肤保留」	规格要求四段结构；SKILL.md 与 settings-persistence.md 有两行会因本 PR 变成错话，必须一起改	features/volume.md、features/README.md、SKILL.md、features/settings-persistence.md	已写；边界写进 Gotchas：headless 听不到声音，clamp 不可观测，两条都交 verifier 审 diff
 2026-12-01T17:48:02Z	docs	Gotchas 里每条都先实测再写	文档里的数值和断言必须是真的	pagekeys.mjs、fillcheck.mjs（未入库）	Home 得 0，End 得 100，PageUp 每次加 10；locator.fill 触发的 input 事件 isTrusted 为 false
+2026-12-01T17:48:50Z	commit	提交 4452d65：volume journey（V1 到 V10）与功能地图	验证单元一个提交：journey 和描述它的地图放在一起	commit 4452d65	已 push
+2026-12-01T17:48:50Z	self-proof	在 4452d65 的干净工作树上跑 volume、pause、persist，证据入库	规格要求在真实表面上自证；pause 与 persist 是回归检查	.agents/skills/verify-neon-snake/artifacts/2026-12-01T17-48-21-953Z-volume/evidence.json	volume 10/10，exit 0
+2026-12-01T17:48:50Z	self-proof	同上	同上	.agents/skills/verify-neon-snake/artifacts/2026-12-01T17-48-23-277Z-pause/evidence.json	pause 7/7，exit 0
+2026-12-01T17:48:50Z	self-proof	同上	同上	.agents/skills/verify-neon-snake/artifacts/2026-12-01T17-48-26-090Z-persist/evidence.json	persist 4/4，exit 0
